@@ -4,8 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080a12">
+  <meta name="theme-color" content="#090a12">
   <title>Glass Installer</title>
+
   <style>
     * { box-sizing: border-box; }
 
@@ -14,87 +15,338 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      font-family: Inter, Arial, sans-serif;
+      padding: 24px;
       color: #fff;
-      background:
-        radial-gradient(ellipse at 20% 20%, #34316b 0, transparent 45%),
-        radial-gradient(ellipse at 80% 80%, #174e65 0, transparent 45%),
-        #080a12;
-      overflow: hidden;
+      font-family: Inter, system-ui, sans-serif;
+      background: #090a12;
+      overflow-x: hidden;
     }
 
-    .card {
-      width: min(440px, calc(100% - 32px));
-      padding: 42px 32px;
-      text-align: center;
-      border: 1px solid #ffffff24;
-      border-radius: 24px;
+    .glow {
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: .35;
+      pointer-events: none;
+    }
+
+    .glow.one {
+      background: #7658ff;
+      top: -180px;
+      left: -100px;
+    }
+
+    .glow.two {
+      background: #168fc4;
+      bottom: -200px;
+      right: -100px;
+    }
+
+    .container {
+      position: relative;
+      width: min(460px, 100%);
+      padding: 38px;
+      border: 1px solid #ffffff20;
+      border-radius: 25px;
       background: #ffffff0b;
-      backdrop-filter: blur(25px);
-      -webkit-backdrop-filter: blur(25px);
-      box-shadow: 0 25px 80px #0008;
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      box-shadow: 0 30px 100px #0008;
+      animation: appear .7s ease both;
     }
 
-    .logo {
-      width: 66px;
-      height: 66px;
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 38px;
+    }
+
+    .brand {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .version {
+      font-size: 11px;
+      color: #9da2bb;
+      border: 1px solid #ffffff20;
+      padding: 6px 10px;
+      border-radius: 20px;
+    }
+
+    .icon {
+      width: 68px;
+      height: 68px;
       display: grid;
       place-items: center;
-      margin: 0 auto 24px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #8274ff, #36c5e8);
       font-size: 30px;
+      border-radius: 20px;
+      background: linear-gradient(135deg,#806aff,#26b9df);
+      box-shadow: 0 8px 35px #7658ff55;
+      margin-bottom: 25px;
     }
 
-    h1 { font-size: 29px; margin: 0 0 12px; }
+    h1 {
+      font-size: 30px;
+      margin: 0 0 12px;
+      letter-spacing: -1px;
+    }
 
-    p {
-      color: #a7aec4;
-      line-height: 1.6;
+    .description {
+      color: #a4a9bd;
       font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 30px;
     }
 
-    .status {
-      margin-top: 30px;
-      padding: 14px;
+    .info {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-top: 1px solid #ffffff12;
+      font-size: 12px;
+    }
+
+    .info span:first-child { color: #858ba3; }
+    .info span:last-child { color: #dfe1ed; }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      margin-top: 27px;
+      border: 0;
       border-radius: 12px;
-      background: #ffffff0b;
-      color: #a7aec4;
-      font-size: 13px;
+      background: linear-gradient(100deg,#7863f6,#398ce9);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
     }
 
-    .dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      margin-right: 8px;
-      border-radius: 50%;
-      background: #65e6a1;
-      box-shadow: 0 0 12px #65e6a1;
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px #7160ed55;
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: wait;
+      transform: none;
+    }
+
+    .result {
+      display: none;
+      margin-top: 22px;
+      padding: 17px;
+      border-radius: 12px;
+      background: #ffffff0c;
+      border: 1px solid #ffffff20;
+    }
+
+    .result.show { display: block; }
+
+    .result-title {
+      font-size: 12px;
+      color: #9da4bd;
+      margin-bottom: 12px;
+    }
+
+    .password {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      background: #0005;
+      border-radius: 9px;
+      font-family: monospace;
+      overflow-wrap: anywhere;
+    }
+
+    .password button {
+      width: auto;
+      margin: 0;
+      padding: 8px 12px;
+      font-size: 11px;
+    }
+
+    .message {
+      margin-top: 15px;
+      color: #a4a9bd;
+      font-size: 12px;
+      line-height: 1.6;
     }
 
     footer {
-      margin-top: 30px;
-      color: #697087;
-      font-size: 11px;
+      text-align: center;
+      margin-top: 32px;
+      color: #646a80;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    #status {
+      color: #a4a9bd;
+      font-size: 12px;
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    @media(max-width: 480px) {
+      .container { padding: 27px 22px; }
+      h1 { font-size: 26px; }
     }
   </style>
 </head>
-<body>
-  <main class="card">
-    <div class="logo">✦</div>
-    <h1>Glass Installer</h1>
-    <p>
-      Welcome to the official download page.
-      Your download experience starts here.
-    </p>
 
-    <div class="status">
-      <span class="dot"></span>
-      Installer portal is online
+<body>
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+
+  <main class="container">
+    <div class="top">
+      <div class="brand">GLASS INSTALLER</div>
+      <div class="version">DOWNLOAD PORTAL</div>
     </div>
 
-    <footer>GLASS INSTALLER · 2026</footer>
+    <div class="icon">✦</div>
+
+    <h1>Your download.</h1>
+
+    <p class="description">
+      Get your personal encrypted package.
+      Every download receives a unique password
+      and an integrity verification.
+    </p>
+
+    <div class="info">
+      <span>Application</span>
+      <span>TXT to CSV Converter</span>
+    </div>
+
+    <div class="info">
+      <span>Package format</span>
+      <span>Encrypted ZIP</span>
+    </div>
+
+    <div class="info">
+      <span>Security</span>
+      <span>SHA-256 verification</span>
+    </div>
+
+    <button id="downloadBtn">Get your download ↗</button>
+
+    <div id="status" role="status">
+      Ready to connect
+    </div>
+
+    <section class="result" id="result">
+      <div class="result-title">YOUR PERSONAL PASSWORD</div>
+
+      <div class="password">
+        <span id="password">—</span>
+        <button id="copyBtn">COPY</button>
+      </div>
+
+      <p class="message">
+        Save your password somewhere safe.
+        You will need it to extract your ZIP archive.
+      </p>
+    </section>
+
+    <footer>
+      GLASS INSTALLER · 2026
+    </footer>
   </main>
+
+  <script>
+    // Configure this after deploying the backend.
+    const API_URL = "https://YOUR-BACKEND-DOMAIN/api/issue";
+
+    const downloadBtn = document.getElementById("downloadBtn");
+    const status = document.getElementById("status");
+    const result = document.getElementById("result");
+    const password = document.getElementById("password");
+
+    downloadBtn.addEventListener("click", async () => {
+      if (API_URL.includes("YOUR-BACKEND-DOMAIN")) {
+        status.textContent =
+          "Download service is not configured yet.";
+        return;
+      }
+
+      downloadBtn.disabled = true;
+      status.textContent = "Preparing your package...";
+      result.classList.remove("show");
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST"
+        });
+
+        if (!response.ok) {
+          throw new Error("Server error: " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (!data.password || !data.download_url || !data.sha256) {
+          throw new Error("Invalid server response");
+        }
+
+        const fileResponse = await fetch(data.download_url);
+
+        if (!fileResponse.ok) {
+          throw new Error("File download failed");
+        }
+
+        const blob = await fileResponse.blob();
+        const digest = await crypto.subtle.digest(
+          "SHA-256",
+          await blob.arrayBuffer()
+        );
+
+        const actualHash = Array.from(new Uint8Array(digest))
+          .map(b => b.toString(16).padStart(2, "0"))
+          .join("");
+
+        if (actualHash.toLowerCase() !== data.sha256.toLowerCase()) {
+          throw new Error("SHA-256 verification failed");
+        }
+
+        password.textContent = data.password;
+        result.classList.add("show");
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = data.filename || "package.zip";
+        link.click();
+        URL.revokeObjectURL(url);
+
+        status.textContent = "Download verified successfully.";
+
+      } catch (error) {
+        status.textContent = error.message;
+      } finally {
+        downloadBtn.disabled = false;
+      }
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(password.textContent);
+      document.getElementById("copyBtn").textContent = "COPIED";
+    });
+  </script>
 </body>
 </html>
