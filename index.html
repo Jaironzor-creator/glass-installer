@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a12">
+  <title>Glass Installer</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Inter, Arial, sans-serif;
+      color: #fff;
+      background:
+        radial-gradient(ellipse at 20% 20%, #34316b 0, transparent 45%),
+        radial-gradient(ellipse at 80% 80%, #174e65 0, transparent 45%),
+        #080a12;
+      overflow: hidden;
+    }
+
+    .card {
+      width: min(440px, calc(100% - 32px));
+      padding: 42px 32px;
+      text-align: center;
+      border: 1px solid #ffffff24;
+      border-radius: 24px;
+      background: #ffffff0b;
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      box-shadow: 0 25px 80px #0008;
+    }
+
+    .logo {
+      width: 66px;
+      height: 66px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 24px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #8274ff, #36c5e8);
+      font-size: 30px;
+    }
+
+    h1 { font-size: 29px; margin: 0 0 12px; }
+
+    p {
+      color: #a7aec4;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .status {
+      margin-top: 30px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #ffffff0b;
+      color: #a7aec4;
+      font-size: 13px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 8px;
+      border-radius: 50%;
+      background: #65e6a1;
+      box-shadow: 0 0 12px #65e6a1;
+    }
+
+    footer {
+      margin-top: 30px;
+      color: #697087;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo">✦</div>
+    <h1>Glass Installer</h1>
+    <p>
+      Welcome to the official download page.
+      Your download experience starts here.
+    </p>
+
+    <div class="status">
+      <span class="dot"></span>
+      Installer portal is online
+    </div>
+
+    <footer>GLASS INSTALLER · 2026</footer>
+  </main>
+</body>
+</html>
