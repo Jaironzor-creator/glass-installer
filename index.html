@@ -284,87 +284,53 @@
 
   </main>
 
-  <script>
-    const DOWNLOAD_URL =
-      "https://github.com/Jaironzor-creator/glass-installer/releases/download/v1.0.0/topkavisual.zip";
 
-    // Replace with the actual password of your ZIP.
-    const ZIP_PASSWORD = "@topkavisualss_bot";
+<script>
+  const DOWNLOAD_URL =
+    "https://github.com/Jaironzor-creator/glass-installer/releases/download/v1.0.0/topkavisual.zip";
 
-    // Replace with the SHA-256 calculated from the exact published ZIP.
-    const EXPECTED_SHA256 = "78084865aab882ec33826d343d727e5850e249d909f2b8a78fb86907bf3c462f";
+  const ZIP_PASSWORD = "CHANGE_ME_PASSWORD";
 
-    const downloadBtn = document.getElementById("downloadBtn");
-    const status = document.getElementById("status");
-    const result = document.getElementById("result");
-    const password = document.getElementById("password");
+  const downloadBtn = document.getElementById("downloadBtn");
+  const status = document.getElementById("status");
+  const result = document.getElementById("result");
+  const password = document.getElementById("password");
 
-    downloadBtn.addEventListener("click", async () => {
-      downloadBtn.disabled = true;
-      result.classList.remove("show");
+  downloadBtn.addEventListener("click", () => {
+    downloadBtn.disabled = true;
+    status.textContent = "Connecting to GitHub...";
 
-      try {
-        status.textContent = "Downloading package...";
+    try {
+      const link = document.createElement("a");
+      link.href = DOWNLOAD_URL;
+      link.download = "topkavisual.zip";
+      link.rel = "noopener";
 
-        const response = await fetch(DOWNLOAD_URL);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
 
-        if (!response.ok) {
-          throw new Error("Download failed: HTTP " + response.status);
-        }
+      password.textContent = ZIP_PASSWORD;
+      result.classList.add("show");
 
-        const blob = await response.blob();
+      status.textContent = "Download requested successfully.";
 
-        status.textContent = "Verifying SHA-256...";
+    } catch (error) {
+      status.textContent = "Download failed: " + error.message;
+    } finally {
+      downloadBtn.disabled = false;
+    }
+  });
 
-        if (!/^[a-f0-9]{64}$/i.test(EXPECTED_SHA256)) {
-          throw new Error("SHA-256 has not been configured.");
-        }
+  document.getElementById("copyBtn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(password.textContent);
+      document.getElementById("copyBtn").textContent = "COPIED";
+    } catch {
+      status.textContent = "Please copy the password manually.";
+    }
+  });
+</script>
 
-        const digest = await crypto.subtle.digest(
-          "SHA-256",
-          await blob.arrayBuffer()
-        );
-
-        const actualHash = Array.from(new Uint8Array(digest))
-          .map(b => b.toString(16).padStart(2, "0"))
-          .join("");
-
-        if (actualHash.toLowerCase() !== EXPECTED_SHA256.toLowerCase()) {
-          throw new Error("File verification failed. Download cancelled.");
-        }
-
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-
-        link.href = url;
-        link.download = "topkavisual.zip";
-
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-
-        setTimeout(() => URL.revokeObjectURL(url), 30000);
-
-        password.textContent = ZIP_PASSWORD;
-        result.classList.add("show");
-
-        status.textContent = "✓ Download verified successfully.";
-
-      } catch (error) {
-        status.textContent = "Error: " + error.message;
-      } finally {
-        downloadBtn.disabled = false;
-      }
-    });
-
-    document.getElementById("copyBtn").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(password.textContent);
-        document.getElementById("copyBtn").textContent = "COPIED";
-      } catch {
-        status.textContent = "Could not copy password. Select it manually.";
-      }
-    });
-  </script>
 </body>
 </html>
