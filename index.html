@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090a12">
-  <title>Glass Installer</title>
+  <title>Topka — Download Portal</title>
 
   <style>
     * { box-sizing: border-box; }
@@ -18,30 +18,29 @@
       padding: 24px;
       color: #fff;
       font-family: Inter, system-ui, sans-serif;
-      background: #090a12;
+      background:
+        radial-gradient(ellipse at 15% 15%, #39306c 0, transparent 45%),
+        radial-gradient(ellipse at 85% 85%, #124b63 0, transparent 45%),
+        #090a12;
       overflow-x: hidden;
     }
 
-    .glow {
+    .orb {
       position: fixed;
-      width: 400px;
-      height: 400px;
+      width: 350px;
+      height: 350px;
       border-radius: 50%;
       filter: blur(110px);
       opacity: .35;
       pointer-events: none;
+      animation: float 10s ease-in-out infinite alternate;
     }
 
-    .glow.one {
-      background: #7658ff;
-      top: -180px;
-      left: -100px;
-    }
+    .orb.one { background: #7658ff; top: -150px; left: -100px; }
+    .orb.two { background: #168fc4; bottom: -180px; right: -100px; animation-delay: -5s; }
 
-    .glow.two {
-      background: #168fc4;
-      bottom: -200px;
-      right: -100px;
+    @keyframes float {
+      to { transform: translate(60px, 40px); }
     }
 
     .container {
@@ -71,13 +70,13 @@
 
     .brand {
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 2px;
     }
 
     .version {
       font-size: 11px;
-      color: #9da2bb;
+      color: #b6b1ff;
       border: 1px solid #ffffff20;
       padding: 6px 10px;
       border-radius: 20px;
@@ -96,7 +95,7 @@
     }
 
     h1 {
-      font-size: 30px;
+      font-size: 32px;
       margin: 0 0 12px;
       letter-spacing: -1px;
     }
@@ -111,15 +110,16 @@
     .info {
       display: flex;
       justify-content: space-between;
+      gap: 12px;
       padding: 14px 0;
       border-top: 1px solid #ffffff12;
       font-size: 12px;
     }
 
     .info span:first-child { color: #858ba3; }
-    .info span:last-child { color: #dfe1ed; }
+    .info span:last-child { color: #dfe1ed; text-align: right; }
 
-    button {
+    .button {
       width: 100%;
       padding: 16px;
       margin-top: 27px;
@@ -133,13 +133,13 @@
       transition: .2s;
     }
 
-    button:hover {
+    .button:hover {
       transform: translateY(-2px);
       box-shadow: 0 8px 30px #7160ed55;
     }
 
-    button:disabled {
-      opacity: .55;
+    .button:disabled {
+      opacity: .6;
       cursor: wait;
       transform: none;
     }
@@ -153,7 +153,10 @@
       border: 1px solid #ffffff20;
     }
 
-    .result.show { display: block; }
+    .result.show {
+      display: block;
+      animation: appear .4s ease both;
+    }
 
     .result-title {
       font-size: 12px;
@@ -173,10 +176,13 @@
       overflow-wrap: anywhere;
     }
 
-    .password button {
-      width: auto;
-      margin: 0;
+    .copy {
+      border: 0;
+      background: #ffffff18;
+      color: white;
       padding: 8px 12px;
+      border-radius: 7px;
+      cursor: pointer;
       font-size: 11px;
     }
 
@@ -187,6 +193,14 @@
       line-height: 1.6;
     }
 
+    #status {
+      color: #a4a9bd;
+      font-size: 12px;
+      margin-top: 16px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
     footer {
       text-align: center;
       margin-top: 32px;
@@ -195,83 +209,90 @@
       letter-spacing: 1px;
     }
 
-    #status {
-      color: #a4a9bd;
-      font-size: 12px;
-      margin-top: 15px;
-      text-align: center;
-    }
-
     @media(max-width: 480px) {
       .container { padding: 27px 22px; }
-      h1 { font-size: 26px; }
+      h1 { font-size: 27px; }
     }
   </style>
 </head>
 
 <body>
-  <div class="glow one"></div>
-  <div class="glow two"></div>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
 
   <main class="container">
+
     <div class="top">
       <div class="brand">GLASS INSTALLER</div>
-      <div class="version">DOWNLOAD PORTAL</div>
+      <div class="version">VERSION 1.0.0</div>
     </div>
 
     <div class="icon">✦</div>
 
-    <h1>Your download.</h1>
+    <h1>Meet Topka.</h1>
 
     <p class="description">
-      Get your personal encrypted package.
-      Every download receives a unique password
-      and an integrity verification.
+      Your simple and powerful TXT to CSV converter.
+      Download the latest package below.
     </p>
 
     <div class="info">
       <span>Application</span>
-      <span>TXT to CSV Converter</span>
+      <span>Topka</span>
     </div>
 
     <div class="info">
-      <span>Package format</span>
-      <span>Encrypted ZIP</span>
+      <span>File</span>
+      <span>topkavisual.zip</span>
     </div>
 
     <div class="info">
-      <span>Security</span>
-      <span>SHA-256 verification</span>
+      <span>Version</span>
+      <span>1.0.0</span>
     </div>
 
-    <button id="downloadBtn">Get your download ↗</button>
+    <div class="info">
+      <span>Platform</span>
+      <span>Windows</span>
+    </div>
 
-    <div id="status" role="status">
-      Ready to connect
+    <button class="button" id="downloadBtn">
+      Download Topka ↗
+    </button>
+
+    <div id="status" role="status" aria-live="polite">
+      Ready to download
     </div>
 
     <section class="result" id="result">
-      <div class="result-title">YOUR PERSONAL PASSWORD</div>
+      <div class="result-title">ARCHIVE PASSWORD</div>
 
       <div class="password">
         <span id="password">—</span>
-        <button id="copyBtn">COPY</button>
+        <button class="copy" id="copyBtn">COPY</button>
       </div>
 
       <p class="message">
-        Save your password somewhere safe.
-        You will need it to extract your ZIP archive.
+        Save this password. You will need it to
+        extract the downloaded archive.
       </p>
     </section>
 
     <footer>
-      GLASS INSTALLER · 2026
+      GLASS INSTALLER · POWERED BY GITHUB
     </footer>
+
   </main>
 
   <script>
-    // Configure this after deploying the backend.
-    const API_URL = "https://YOUR-BACKEND-DOMAIN/api/issue";
+    const DOWNLOAD_URL =
+      "https://github.com/Jaironzor-creator/glass-installer/releases/download/v1.0.0/topkavisual.zip";
+
+    // Replace with the actual password of your ZIP.
+    const ZIP_PASSWORD = "CHANGE_ME_PASSWORD";
+
+    // Replace with the SHA-256 calculated from the exact published ZIP.
+    const EXPECTED_SHA256 = "REPLACE_WITH_REAL_SHA256";
 
     const downloadBtn = document.getElementById("downloadBtn");
     const status = document.getElementById("status");
@@ -279,38 +300,26 @@
     const password = document.getElementById("password");
 
     downloadBtn.addEventListener("click", async () => {
-      if (API_URL.includes("YOUR-BACKEND-DOMAIN")) {
-        status.textContent =
-          "Download service is not configured yet.";
-        return;
-      }
-
       downloadBtn.disabled = true;
-      status.textContent = "Preparing your package...";
       result.classList.remove("show");
 
       try {
-        const response = await fetch(API_URL, {
-          method: "POST"
-        });
+        status.textContent = "Downloading package...";
+
+        const response = await fetch(DOWNLOAD_URL);
 
         if (!response.ok) {
-          throw new Error("Server error: " + response.status);
+          throw new Error("Download failed: HTTP " + response.status);
         }
 
-        const data = await response.json();
+        const blob = await response.blob();
 
-        if (!data.password || !data.download_url || !data.sha256) {
-          throw new Error("Invalid server response");
+        status.textContent = "Verifying SHA-256...";
+
+        if (!/^[a-f0-9]{64}$/i.test(EXPECTED_SHA256)) {
+          throw new Error("SHA-256 has not been configured.");
         }
 
-        const fileResponse = await fetch(data.download_url);
-
-        if (!fileResponse.ok) {
-          throw new Error("File download failed");
-        }
-
-        const blob = await fileResponse.blob();
         const digest = await crypto.subtle.digest(
           "SHA-256",
           await blob.arrayBuffer()
@@ -320,32 +329,41 @@
           .map(b => b.toString(16).padStart(2, "0"))
           .join("");
 
-        if (actualHash.toLowerCase() !== data.sha256.toLowerCase()) {
-          throw new Error("SHA-256 verification failed");
+        if (actualHash.toLowerCase() !== EXPECTED_SHA256.toLowerCase()) {
+          throw new Error("File verification failed. Download cancelled.");
         }
-
-        password.textContent = data.password;
-        result.classList.add("show");
 
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
-        link.href = url;
-        link.download = data.filename || "package.zip";
-        link.click();
-        URL.revokeObjectURL(url);
 
-        status.textContent = "Download verified successfully.";
+        link.href = url;
+        link.download = "topkavisual.zip";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+
+        password.textContent = ZIP_PASSWORD;
+        result.classList.add("show");
+
+        status.textContent = "✓ Download verified successfully.";
 
       } catch (error) {
-        status.textContent = error.message;
+        status.textContent = "Error: " + error.message;
       } finally {
         downloadBtn.disabled = false;
       }
     });
 
     document.getElementById("copyBtn").addEventListener("click", async () => {
-      await navigator.clipboard.writeText(password.textContent);
-      document.getElementById("copyBtn").textContent = "COPIED";
+      try {
+        await navigator.clipboard.writeText(password.textContent);
+        document.getElementById("copyBtn").textContent = "COPIED";
+      } catch {
+        status.textContent = "Could not copy password. Select it manually.";
+      }
     });
   </script>
 </body>
